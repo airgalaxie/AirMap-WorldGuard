@@ -1,10 +1,10 @@
 [versions]
-plugin = "1.7-26.4"
+plugin = "1.8-26.4.1"
 javaTarget = "25"
 dynmap = "3.8"
-spigot = "26.4-R0.1-SNAPSHOT"
-worldedit = "7.4.5"
-worldguard = "7.0.21"
+spigot = "26.4.1-R0.1-SNAPSHOT"
+worldedit = "7.4.6"
+worldguard = "7.0.22"
 shadow = "9.6.1"
 
 [libraries]

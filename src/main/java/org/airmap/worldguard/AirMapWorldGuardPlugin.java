@@ -31,7 +31,6 @@ import com.sk89q.worldedit.math.BlockVector3;
 import com.sk89q.worldedit.world.World;
 import com.sk89q.worldguard.WorldGuard;
 import com.sk89q.worldguard.domains.DefaultDomain;
-import com.sk89q.worldguard.domains.PlayerDomain;
 import com.sk89q.worldguard.protection.flags.BooleanFlag;
 import com.sk89q.worldguard.protection.flags.Flag;
 import com.sk89q.worldguard.protection.flags.registry.FlagRegistry;
@@ -164,27 +163,14 @@ public class AirMapWorldGuardPlugin extends JavaPlugin {
         if(as == null) {    /* Check for owner style matches */
             if(ownerstyle.isEmpty() != true) {
                 DefaultDomain dd = region.getOwners();
-                PlayerDomain pd = dd.getPlayerDomain();
-                if(pd != null) {
-                    for(String p : pd.getPlayers()) {
-                        if(as == null) {
-                            as = ownerstyle.get(p.toLowerCase());
-                            if (as != null) break;
-                        }
-                    }
-                    if (as == null) {
-                        for(UUID uuid : pd.getUniqueIds()) {
-                            as = ownerstyle.get(uuid.toString());
-                            if (as != null) break;
-                        }
-                    }
-                    if (as == null) {
-                    	for(String p : pd.getPlayers()) {
-                            if (p != null) {
-                                as = ownerstyle.get(p.toLowerCase());
-                                if (as != null) break;
-                            }
-                        }
+                for (String player : dd.getPlayers()) {
+                    as = ownerstyle.get(player.toLowerCase());
+                    if (as != null) break;
+                }
+                if (as == null) {
+                    for (UUID uuid : dd.getUniqueIds()) {
+                        as = ownerstyle.get(uuid.toString());
+                        if (as != null) break;
                     }
                 }
                 if (as == null) {

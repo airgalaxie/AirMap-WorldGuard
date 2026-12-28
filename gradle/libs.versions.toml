@@ -1,15 +1,15 @@
 [versions]
-plugin = "1.8-26.4.1"
+plugin = "1.9-26.4.1"
 javaTarget = "25"
-dynmap = "3.8"
+apiVersion = "26.4.1"
+dynmap = "3.10.0"
 spigot = "26.4.1-R0.1-SNAPSHOT"
 worldedit = "7.4.6"
 worldguard = "7.0.22"
 shadow = "9.6.1"
 
 [libraries]
-dynmap-api = { group = "us.dynmap", name = "dynmap-api", version.ref = "dynmap" }
-dynmap-core-api = { group = "us.dynmap", name = "DynmapCoreAPI", version.ref = "dynmap" }
+dynmap-spigot = { group = "us.dynmap", name = "Dynmap-CE", version.ref = "dynmap" }
 spigot-api = { group = "org.spigotmc", name = "spigot-api", version.ref = "spigot" }
 worldedit-bukkit = { group = "com.sk89q.worldedit", name = "worldedit-bukkit", version.ref = "worldedit" }
 worldguard-bukkit = { group = "com.sk89q.worldguard", name = "worldguard-bukkit", version.ref = "worldguard" }

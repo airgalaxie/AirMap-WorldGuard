@@ -2,16 +2,16 @@
 # Based on Dynmap-WorldGuard by mikeprimm
 #
 update:
-  # Seconds between checks for WorldGuard region updates
+  # Seconds between checks for WorldGuard region updates (minimum 15)
   period: 300
 
 layer:
   name: "WorldGuard"
-  # Make mobs layer hidden by default
+  # Hide the WorldGuard layer by default
   hidebydefault: false
   # ordering priority in layer menu (low goes before high - default is 0)
   layerprio: 0
-  # (optional) set minimum zoom level before layer is visible (0 = defalt, always visible)
+  # (optional) set minimum zoom level before layer is visible (0 = default, always visible)
   minzoom: 0
   
 # Set true to show 3D volumes for zones  
@@ -36,6 +36,7 @@ visibleregions: [ ]
 # To hide all regions on a given world, add 'world:<worldname>' to the list
 hiddenregions: [ ]
   
+# Only custstyle and ownerstyle support a custom label.
 # Optional per-region overrides for regionstyle (any defined replace those in regionstyle)
 #  Also supports region IDs with single wildcard '|' pattern
 custstyle:
@@ -45,11 +46,11 @@ custstyle:
 # Optional per-owner overrides for regionstyle (lower priority than custstyle) - works for group or user names
 ownerstyle:
   kingoftheworld:
-    strokecolor: "#C0C0C0"
+    strokeColor: "#C0C0C0"
     
     
 # Limit depth of child regions (1=just top regions, 2=top plus children of top)
 maxdepth: 16
     
-# Limit number of regions processed per tick (avoid lag spikes on servers with lots of regions)
+# Maximum number of regions processed per tick (minimum 1)
 updates-per-tick: 20

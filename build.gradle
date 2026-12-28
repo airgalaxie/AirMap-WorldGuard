@@ -13,6 +13,7 @@ layout.buildDirectory.set(file("target"))
 
 def javaTarget = libs.versions.javaTarget.get().toInteger()
 def pluginVersion = libs.versions.plugin.get()
+def apiVersion = libs.versions.apiVersion.get()
 def buildTimestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyMMdd-HHmm"))
 
 base {
@@ -22,14 +23,7 @@ base {
 def timestampedJarName = "${base.archivesName.get()}-${pluginVersion}-${buildTimestamp}.jar"
 
 dependencies {
-    compileOnly(libs.dynmap.api) {
-        exclude group: "org.bukkit"
-        exclude group: "org.spigotmc"
-    }
-    compileOnly(libs.dynmap.core.api) {
-        exclude group: "org.bukkit"
-        exclude group: "org.spigotmc"
-    }
+    compileOnly libs.dynmap.spigot
     compileOnly libs.spigot.api
     compileOnly(libs.worldedit.bukkit) {
         exclude group: "org.bukkit"
@@ -48,8 +42,9 @@ tasks.withType(JavaCompile).configureEach {
 
 processResources {
     inputs.property("version", pluginVersion)
+    inputs.property("apiVersion", apiVersion)
     filesMatching(["plugin.yml", "paper-plugin.yml", "*.txt"]) {
-        expand([version: pluginVersion, project: [version: pluginVersion]])
+        expand([version: pluginVersion, apiVersion: apiVersion, project: [version: pluginVersion]])
     }
 }
 

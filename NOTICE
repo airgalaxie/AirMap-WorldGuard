@@ -8,7 +8,7 @@ This product includes software developed by third parties:
 - Dynmap, which provides the marker API this plugin builds on. Dynmap is the
   original web map project by mikeprimm.
 - AirMap (https://github.com/airgalaxie/AirMap), which implements the same
-  marker API 3.8 and provides itself under the name `dynmap`; this plugin
+  marker API and provides itself under the name `dynmap`; this plugin
   supports it through that alias. AirMap is an independent project and is
   neither supported nor endorsed by the Dynmap project.
 

@@ -5,9 +5,8 @@ AirMap-WorldGuard adds WorldGuard region overlay support to dynmap.
 
 This is a maintained fork of
 [Dynmap-WorldGuard](https://github.com/mikeprimm/Dynmap-WorldGuard) by
-mikeprimm. It targets Paper without encoding a Paper release line in this
-README. The exact build and API versions come from
-`gradle/libs.versions.toml`.
+mikeprimm. It targets Paper. See the [version catalog](gradle/libs.versions.toml)
+for the current build and server API requirements.
 
 Map Plugin Detection
 --------------------
@@ -23,10 +22,13 @@ official Dynmap release.
 Runtime Dependencies
 --------------------
 
-Install the plugin on a Paper server with dynmap and WorldGuard present; both
-are declared as required server dependencies in
-`src/main/resources/paper-plugin.yml`. The legacy `plugin.yml` declares the same
-two dependencies for non-Paper servers.
+Use a Paper server that supports at least the API version specified by
+`apiVersion` in the [version catalog](gradle/libs.versions.toml). Install
+WorldEdit (required by WorldGuard), WorldGuard and either Dynmap or AirMap
+before installing AirMap-WorldGuard.
+
+Both `paper-plugin.yml` and the legacy Bukkit descriptor `plugin.yml` declare
+`dynmap` and `WorldGuard` as required dependencies.
 
 The plugin uses the marker set id `worldguard.markerset` and registers the
 WorldGuard boolean flag `dynmap-boost`. Both are kept identical to upstream so
@@ -40,24 +42,40 @@ Defaults ship in `src/main/resources/config.yml` and are copied to
 differs from upstream, an existing `plugins/Dynmap-WorldGuard/config.yml` has to
 be copied over once.
 
-Keys the plugin reads: `update.period` (seconds between region updates, minimum
-15), `layer.name`, `layer.hidebydefault`, `layer.layerprio`, `layer.minzoom`,
-`infowindow`, `use3dregions`, `regionstyle.*` (`strokeColor`,
-`unownedStrokeColor`, `strokeOpacity`, `strokeWeight`, `fillColor`,
-`fillOpacity`, `label`), `visibleregions`, `hiddenregions`, `custstyle.*`,
-`ownerstyle.*`, `maxdepth`, `updates-per-tick`.
+| Setting | Purpose |
+| --- | --- |
+| `update.period` | Seconds between update cycles (minimum 15). |
+| `updates-per-tick` | Maximum number of regions processed per tick (minimum 1). |
+| `layer.name`, `layer.hidebydefault`, `layer.layerprio`, `layer.minzoom` | Layer name, initial visibility, menu priority and minimum zoom. |
+| `infowindow` | HTML template for the region popup. |
+| `use3dregions` | Show regions as 3D volumes. |
+| `visibleregions`, `hiddenregions` | Include or exclude regions by name or world. |
+| `maxdepth` | Limit the depth of nested regions. |
+| `regionstyle` | Default appearance for all regions. |
+| `custstyle.<region>` | Override the default style for a region or pattern. |
+| `ownerstyle.<owner>` | Override the default style by owner when no region override applies. |
+
+All three style sections support `strokeColor`, `unownedStrokeColor`,
+`strokeOpacity`, `strokeWeight`, `fillColor` and `fillOpacity`. Only
+`custstyle.<region>` and `ownerstyle.<owner>` support a custom `label`.
 
 Building
 --------
 
-The included Gradle wrapper builds the plugin:
+Gradle uses the Spigot JAR from the [Dynmap CE releases](https://github.com/webbukkit/dynmap/releases)
+as a compile-only dependency. The `dynmap` entry in
+[`gradle/libs.versions.toml`](gradle/libs.versions.toml) selects the release.
+
+Use a JDK that can compile for the catalog’s `javaTarget` and is supported by
+both the Gradle wrapper and the Shadow plugin. Build the plugin with the
+included wrapper.
 
 ```sh
 ./gradlew build
 ```
 
-Output is written to `target/`: jars land in `target/libs/`, the package zip in
-`target/distributions/`.
+The build writes the deployable JAR to `target/libs/`. Run `./gradlew packageZip`
+separately to create a ZIP archive in `target/distributions/`.
 
 | Task | Output |
 | --- | --- |
@@ -66,14 +84,11 @@ Output is written to `target/`: jars land in `target/libs/`, the package zip in
 | `./gradlew compileJava` | compiled classes only |
 | `./gradlew printJavaCompatibility` | prints the Gradle runtime Java and the compiled bytecode level |
 
-The plugin version and all dependency versions are defined once in
-`gradle/libs.versions.toml` (plugin version, Java target, dynmap, WorldEdit,
-WorldGuard, Shadow). The Gradle version is fixed by
-`gradle/wrapper/gradle-wrapper.properties`. These are build-time values and not
-an upper bound: newer dynmap, Paper, WorldEdit and WorldGuard releases, as well
-as newer JDKs than the configured bytecode target, are expected to keep working.
-The compiled bytecode level is the `javaTarget` entry from the catalog, and the
-build runs on any JDK able to target it.
+The plugin version, Java target, server API version and dependency versions are
+defined in `gradle/libs.versions.toml`. Gradle inserts `plugin` and `apiVersion`
+into both `plugin.yml` and `paper-plugin.yml`. The `javaTarget` entry sets the
+compiled bytecode level. The Gradle wrapper version is pinned in
+`gradle/wrapper/gradle-wrapper.properties`.
 
 Project layout
 --------------
@@ -82,7 +97,7 @@ Project layout
 | --- | --- |
 | `settings.gradle` | Project name `AirMap-WorldGuard`, plugin and dependency repositories |
 | `build.gradle` | Java target, compile-only dependencies, output directory `target/`, Shadow jar and zip packaging |
-| `gradle/libs.versions.toml` | Single source of truth for the plugin version and all dependency versions |
+| `gradle/libs.versions.toml` | Plugin version, Java target, minimum server API version and dependency versions |
 | `gradle/wrapper/` | Pinned Gradle wrapper version |
 | `src/main/java/org/airmap/worldguard/AirMapWorldGuardPlugin.java` | Plugin entry point |
 | `src/main/resources/paper-plugin.yml` | Paper plugin metadata, preferred descriptor |
@@ -104,11 +119,11 @@ Changes compared to upstream master
   `WorldGuard` server dependencies, and kept `plugin.yml` for non-Paper
   servers.
 - Raised the compile target to the level defined in the version catalog.
-- Updated the dynmap marker API from the `3.3-SNAPSHOT` upstream used to the
-  version in the catalog.
+- Switched to the Dynmap CE Spigot JAR for compile-time access to the marker API.
 - Removed bStats usage and the bStats shaded dependency from the plugin.
-- Build output moved to `target/`, and plugin version plus all dependency
-  versions are read from `gradle/libs.versions.toml`.
+- Moved build output to `target/` and centralized the plugin version, Java target,
+  server API version and dependency versions in `gradle/libs.versions.toml`.
+  Both plugin descriptors use the same `apiVersion` entry.
 - Added the Apache License 2.0 and a `NOTICE` file.
 
 License
